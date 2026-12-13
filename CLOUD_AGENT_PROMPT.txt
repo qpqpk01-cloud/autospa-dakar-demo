@@ -1,0 +1,73 @@
+Сделай с нуля демо-сайт «Авто Спа ДакаР» (Махачкала: автомойка, химчистка салона, нано-мойка, сухой туман, кофейня) в этом репозитории за один полный проход. В репо уже лежат public/images/*.webp (4 наших визуала) и папка .cursor-brief/ — прочитай целиком .cursor-brief/BRIEF.md, .cursor-brief/GADZHI_TASTE_BRIEF.md, .cursor-brief/anti-slop-addendum.md и .cursor-brief/premium-web-design.md, распакуй .cursor-brief/anti-slop-pack.zip в /tmp/anti-slop-pack (не в репо) и используй скиллы оттуда (пути «/workspace/turtles-playbook/design-library/anti-slop-pack/...» в брифах = /tmp/anti-slop-pack/...). BRIEF.md — главное техзадание: факты, концепция «Бокс 35а», палитра, шрифты, структура глав, интерактивы, тех. требования. Делай ровно по нему.
+
+Стек: Vite + React 18 + TypeScript + Tailwind CSS + Framer Motion. Чистая статика: npm run build → dist/ для Cloudflare Pages. Без SSR, без Lenis, нативный скролл.
+
+## Блок для промта Cursor
+
+Вставь в задание целиком. Приложи `anti-slop-pack.zip`, `anti-slop-addendum.md`, скилл premium-web-design и этот бриф.
+
+Прочитай целиком anti-slop-addendum.md и GADZHI_TASTE_BRIEF.md. Файлы SKILL.md не сокращать — читать целиком. Правила Гаджи и бриф важнее общих скиллов. Код пишешь ты. Ничего не публиковать и не подключать платные сервисы (Monid, Higgsfield, ThinkUI и т.п.) без явного согласия в брифе.
+
+Порядок скиллов из `/workspace/turtles-playbook/design-library/anti-slop-pack/` или из приложенного zip:
+1) План и направление: `05-frontend-design/SKILL.md`, `01-anti-ui-slop` (reference/new-work.md).
+2) Структура и запреты: `02-taste-skill/SKILL.md`, `06-hallmark` (The Floor). Контакты клиента не прятать.
+3) Вёрстка и детали: `07-make-interfaces-feel-better/SKILL.md`; из `12-jakubkrehel-skills/skills/` прочитай better-typography, better-colors, better-layout, better-ui, better-accessibility. Систему под тип бизнеса бери в `08-ui-ux-pro-max`.
+4) Движение: `03-emilkowalski` (skills/emil-design-eng/SKILL.md) и `12-jakubkrehel-skills/skills/better-motion`. Для премиального 3D-скролл-героя вроде Муслим Прокат читай `10-scroll-world/skills/scroll-world/SKILL.md`: бери приём «скролл = время камеры» и `references/scrub-engine.js`. Платный рендер клипов не запускай.
+5) Если дан сайт-референс: разбор структуры и движения по `11-ai-website-cloner/.agents/skills/clone-website/SKILL.md`. Чужой сайт не копировать целиком — только каркас, сетку и характер анимации, визуал и тексты под клиента.
+6) Макет интерфейса продукта, если он нужен: `09-stageshow`.
+7) Перед сдачей: `04-vercel-guidelines`, чеклист addendum, `12-jakubkrehel-skills/skills/better-interface` (по диффу — interface-review). Если есть Node, прогони `06-hallmark/scripts/sloplint.mjs` и исправь FAIL. Проверь телефон и десктоп, 0 ошибок консоли, нет горизонтального переполнения.
+
+Обязательные правила вкуса Гаджи:
+- Плотный кадр, без больших пустых полей и одинокого предмета на фоне; каталог на десктопе на всю ширину.
+- В герое — сгенерированные иллюстрации и макеты, не сырые реальные фото. Не сдавать шаблонный вид: сразу несколько сильных концепций, не латать шаблон; тёмную pinned-сцену и видео с экрана без его одобрения не ставить.
+- Один стиль на весь набор, без смеси 3D и плоских макетов.
+- Одну идею движения писать целиком за один проход; на мобилке очень плавно, без лагов.
+- Не добавлять свечение, искры, грубые дуги и эффекты, которых он не просил.
+- Каталог стабилен при скролле; предметы не проходят сквозь стенки, не исчезают и не вылетают из кадра; садятся в слоты, когда каталог доехал до экрана (проверять и обратный скролл).
+- Смена ракурса — плавная камера/видео, без растворения кадров и без «дыхания» масштаба; объект стоит на полу, не висит.
+- Делать ровно запрошенный жест, без петель и лишнего 360.
+- На сайте и в URL демо нет имён, логотипов и ссылок ИИ-инструментов.
+- Русский: заглавная только в начале предложения и в именах. Факты только реальные. Контакты клиента на месте.
+
+
+## Как применять все навыки
+
+Полные клоны: `/workspace/repos/design-skills/<имя>/` (только чтение). Пакет для Cursor: `/workspace/turtles-playbook/design-library/anti-slop-pack/` (скиллы без фотобиблиотек и `node_modules`). ThinkUI — платный MCP, в пакет не входит; без оплаты Гаджи не подключать. Платный Uizze MCP не нужен: свободный скилл работает сам.
+
+| Навык | Локальный путь → папка в пакете | Когда в работе | Инструкция Cursor |
+|---|---|---|---|
+| Anti UI Slop | `/workspace/repos/design-skills/uizze/skills/anti-ui-slop/` → `01-anti-ui-slop/` | Старт концепции и финальный gate | Прочитай `SKILL.md` и `reference/new-work.md` (или `polish.md`/`audit.md`), затем `reference/craft.md`. Сверь живой экран с выбранным направлением (finish gate). |
+| ThinkUI | нет репозитория ([thinkui.xyz](https://thinkui.xyz/), от $7.99/мес) | Не использовать без оплаты | — |
+| Taste Skill | `/workspace/repos/design-skills/taste-skill/skills/taste-skill/` → `02-taste-skill/` | План страницы и проверка раскладки | Прочитай `SKILL.md` целиком. Правило 9 (прятать телефон и номер дома) не применять: контакты клиента оставлять как в брифе. |
+| Emil Design Engineering | `/workspace/repos/design-skills/emilkowalski-skills/skills/` → `03-emilkowalski/` | Любая анимация и микроинтеракция | Прочитай `emil-design-eng/SKILL.md` целиком и следуй кривым, длительностям и прерываемости. Для ревью — `review-animations` и `animation-performance`. |
+| Vercel Web Design Guidelines | `/workspace/repos/design-skills/vercel-labs-web-interface-guidelines/` и скилл в `vercel-labs-agent-skills/skills/web-design-guidelines/` → `04-vercel-guidelines/` | Ревью доступности и UX перед сдачей | Прочитай `command.md` и `AGENTS.md`, проверь весь UI. Находки списком `file:line`. |
+| Frontend Design (Anthropic) | `/workspace/repos/design-skills/anthropics-skills/skills/frontend-design/` → `05-frontend-design/` | До кода: палитра, шрифты, сетка | Прочитай `SKILL.md` целиком. Сначала короткий design plan (4–6 цветов, шрифты, сетка, принципы), сверь, что это не дефолт ИИ, потом верстай. |
+| Hallmark | `/workspace/repos/design-skills/hallmark/skills/hallmark/` → `06-hallmark/` | Жёсткий пол против штампов, финальный lint | Прочитай `SKILL.md`, соблюдай The Floor. Если есть Node — запусти `scripts/sloplint.mjs` и исправь FAIL. |
+| Make Interfaces Feel Better | `/workspace/repos/design-skills/make-interfaces-feel-better/skills/make-interfaces-feel-better/` → `07-make-interfaces-feel-better/` | Полировка компонентов | Прочитай `SKILL.md`, `typography.md`, `surfaces.md`, `animations.md`. Примени все 19 принципов. |
+| UI UX Pro Max | `/workspace/repos/design-skills/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max/` → `08-ui-ux-pro-max/` | Дизайн-система и проверка UX | Прочитай `SKILL.md` и `references/`. Подбери систему под тип бизнеса, не смешивай стили. Перед сдачей — pre-delivery checklist. |
+| Stageshow | `/workspace/repos/design-skills/benjitaylor-skills/stageshow/` → `09-stageshow/` | Только если нужен макет/демо UI продукта | Прочитай `SKILL.md` и `references/craft.md`. Макет должен читаться как реальный продукт, без лишнего и без «окна в рамке». |
+| Scroll World | `/workspace/repos/design-skills/scroll-world/` → `10-scroll-world/` | Премиальный 3D-скролл-герой (Муслим Прокат и подобные) | Прочитай `skills/scroll-world/SKILL.md`. Бери приём «скролл = время камеры» и `references/scrub-engine.js`. Платный рендер Monid/Higgsfield не запускать без ОК Гаджи. |
+| AI Website Cloner | `/workspace/repos/design-skills/ai-website-cloner-template/` → `11-ai-website-cloner/` | Разбор референса: структура и движение | Прочитай `.agents/skills/clone-website/SKILL.md`. Снять каркас и характер анимации, не копировать чужой сайт целиком и не ставить чужой бренд клиенту. |
+| Jakub Krehel Skills | `/workspace/repos/design-skills/jakubkrehel-skills/` → `12-jakubkrehel-skills/` | Типографика, цвет, сетка, a11y, полировка, ревью | Папка `07` остаётся. Дополнительно читай `skills/better-typography`, `better-colors`, `better-layout`, `better-ui`, `better-motion`, `better-accessibility`. Перед сдачей — `better-interface`. Бриф Гаджи важнее. |
+
+Готовый абзац в задание Cursor (приложить zip пакета, этот addendum и `premium-web-design`):
+
+Прочитай и строго следуй всем файлам anti-slop-pack и anti-slop-addendum.md. SKILL.md не сокращать — читать целиком. Порядок: (1) 05-frontend-design и 01-anti-ui-slop new-work — план и направление; (2) 02-taste-skill и 06-hallmark The Floor — структура и запреты, но контакты клиента не прятать; (3) вёрстка и детали — 07, 08 и 12-jakubkrehel-skills; (4) движение — 03 emil-design-eng, 12 better-motion и при 3D-скролл-герое 10-scroll-world без платного рендера; (5) разбор референса — 11-ai-website-cloner, сайт целиком не копировать; (6) макет продукта, если есть — 09; (7) перед сдачей — 04 Vercel command.md, 12 better-interface и чеклист addendum. Правила Гаджи (feedback/GADZHI_TASTE_BRIEF.md) важнее. Ничего не публиковать и не подключать платные сервисы.
+
+
+Ключевое (кратко, подробности в BRIEF.md):
+1. Hero с кинематографичным входом на hero-car.webp, янтарные линии света 1px повторяют потолочные LED, чистая навигация + полноэкранное меню (мобилка и десктоп), телефон виден.
+2. Drag-слайдер «До / После» химчистки на interior-before.webp / interior-after.webp: pointer events (мышь и палец), touch-action: pan-y, клавиатура, role="slider".
+3. Калькулятор по кузову («Седан», «Кроссовер», «Внедорожник / минивэн»): услуги строками-спецификациями (детейлинг-мойка, нано-мойка, химчистка салона, сухой туман, полировка, керамика, комплекс), мгновенный пересчёт ориентировочной цены и времени, кнопка записи в WhatsApp https://wa.me/79898607211?text=... с автоподстановкой кузова, услуг и суммы. Цены из src/data/prices.ts с пометкой «ориентировочные, уточнить у клиента».
+4. Атмосферный блок кофейни-лаунжа на coffee-lounge.webp — «пока машина в работе, ждите с хорошим кофе», смена фона на тёплый уголь.
+5. Контакты не прятать: Махачкала, ул. Хаджи Булача, 35а; +7 (989) 860-72-11 (tel:+79898607211); WhatsApp; Instagram @autospa_dakar; ежедневно 9:00–23:00; Яндекс 4,7 (184 оценки), 2ГИС 4,2 (41 оценка) со ссылками.
+
+Строгие правила заказчика:
+- Русский: заглавная буква только в начале предложения и в именах собственных. Не писать Каждое Слово С Заглавной.
+- Нигде на сайте, в коде, комментариях, meta, README и футере не упоминать Grok, Gemini, Cursor, ChatGPT, Claude или любые ИИ-инструменты и генераторы.
+- Только наши /images/*.webp, никаких Unsplash/Pexels и других внешних картинок.
+- Только реальные факты из BRIEF.md; отзывы и цифры не выдумывать.
+- Без шаблонных 3-колоночных карточек с иконками, без фиолетово-синих неоновых градиентов, без свечения, искр и частиц. Одна идея движения («линии света бокса») целиком.
+- Идеальный адаптив 375px и 1440px, без горизонтального скролла, prefers-reduced-motion, 0 ошибок и предупреждений в консоли.
+
+Перед сдачей: прогони npm run build (должен пройти чисто, без ошибок TypeScript), запусти npm run preview и проверь сайт в браузере на 375px и 1440px (меню, слайдер мышью и тачем, калькулятор и ссылку WhatsApp, отсутствие горизонтального скролла, консоль), прогони node /tmp/anti-slop-pack/06-hallmark/scripts/sloplint.mjs по собранному dist и исправь FAIL, пройди чеклисты из anti-slop-addendum.md. .cursor-brief/ и public/images не удалять. В конце коротко отчитайся: что сделано, результат build и проверок, скриншоты 375/1440 если можешь.
