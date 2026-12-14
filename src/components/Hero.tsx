@@ -4,18 +4,20 @@ import { whatsappLink } from "../data/prices";
 export function Hero() {
   return (
     <section className="hero" id="box">
-      <img
-        className="hero-photo"
-        src="/images/hero-car.webp"
-        alt="Чёрный кроссовер в боксе с янтарными линиями света на потолке"
-        width={1920}
-        height={1080}
-        fetchPriority="high"
-      />
-      <span className="led led-1" aria-hidden="true" />
-      <span className="led led-2" aria-hidden="true" />
-      <span className="led led-3" aria-hidden="true" />
-      <span className="led led-4" aria-hidden="true" />
+      <div className="hero-stage">
+        <img
+          className="hero-photo"
+          src="/images/hero-car.webp"
+          alt="Чёрный кроссовер в боксе с янтарными линиями света на потолке"
+          width={1920}
+          height={1080}
+          {...{ fetchpriority: "high" }}
+        />
+        <span className="led led-1" aria-hidden="true" />
+        <span className="led led-2" aria-hidden="true" />
+        <span className="led led-3" aria-hidden="true" />
+        <span className="led led-4" aria-hidden="true" />
+      </div>
       <div className="hero-copy measure">
         <h1>
           <span className="mask">

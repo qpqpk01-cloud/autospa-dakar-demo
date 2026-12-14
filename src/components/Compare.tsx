@@ -134,6 +134,7 @@ export function Compare() {
       <div className="measure">
         <ChapterHead index="02" title="Салон до химчистки и после неё" />
         <div className="split">
+          <div className="compare-col">
           <div
             ref={rootRef}
             className="compare"
@@ -144,7 +145,11 @@ export function Compare() {
             aria-valuemax={100}
             aria-valuenow={value}
             aria-valuetext={`${value} процентов, кадр до химчистки`}
-            style={{ ["--pos" as string]: `${pos}%`, ["--open" as string]: `${100 - pos}%` }}
+            style={{
+              ["--pos" as string]: `${pos}%`,
+              ["--open" as string]: `${100 - pos}%`,
+              ["--knob" as string]: `clamp(calc(1.375rem + 1px), ${pos}%, calc(100% - 1.375rem - 1px))`,
+            }}
             onKeyDown={onKeyDown}
           >
             <img
@@ -164,18 +169,19 @@ export function Compare() {
             />
             <span className="corner corner-before">До</span>
             <span className="corner corner-after">После</span>
-            <div className="handle" aria-hidden="true">
-              <span className="handle-knob">
-                <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-                  <path
-                    d="M8 6 L4 11 L8 16 M14 6 L18 11 L14 16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  />
-                </svg>
-              </span>
-            </div>
+            <div className="handle" aria-hidden="true" />
+            <span className="handle-knob" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+                <path
+                  d="M8 6 L4 11 L8 16 M14 6 L18 11 L14 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+              </svg>
+            </span>
+          </div>
+          <p className="disclaimer compare-hint">Потяните разделитель, чтобы сравнить.</p>
           </div>
           <div>
             <p className="prose">
@@ -188,7 +194,6 @@ export function Compare() {
               <li>Пластик</li>
               <li>Сухой туман</li>
             </ul>
-            <p className="disclaimer">Потяните разделитель, чтобы сравнить.</p>
           </div>
         </div>
       </div>

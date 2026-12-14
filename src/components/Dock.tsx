@@ -8,10 +8,12 @@ export function Dock() {
   useEffect(() => {
     const hero = document.getElementById("box");
     const contacts = document.getElementById("contacts");
+    const quote = document.querySelector(".quote-bar");
     if (!hero || !contacts) return;
     let heroGone = false;
     let contactsOn = false;
-    const apply = () => setOn(heroGone && !contactsOn);
+    let quoteOn = false;
+    const apply = () => setOn(heroGone && !contactsOn && !quoteOn);
     const heroObs = new IntersectionObserver(
       ([entry]) => {
         heroGone = !entry?.isIntersecting;
@@ -26,11 +28,19 @@ export function Dock() {
       },
       { threshold: 0.2 },
     );
+    const quoteObs = new IntersectionObserver(
+      ([entry]) => {
+        quoteOn = Boolean(entry?.isIntersecting);
+        apply();
+      },
+    );
     heroObs.observe(hero);
     contactsObs.observe(contacts);
+    if (quote) quoteObs.observe(quote);
     return () => {
       heroObs.disconnect();
       contactsObs.disconnect();
+      quoteObs.disconnect();
     };
   }, []);
 
